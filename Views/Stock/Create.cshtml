@@ -1,0 +1,60 @@
+@model invomanApp.Models.StockTransaction
+
+@{
+    ViewData["Title"] = "Record Stock Transaction";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label class="control-label" for="ProductId">Product</label>
+                <select id="ProductId" name="ProductId" class="form-control">
+                    <option value="">-- Select Product --</option>
+                    @{
+                        var prodItems = ViewBag.ProductSelectList as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
+                        if (prodItems != null)
+                        {
+                            foreach (var it in prodItems)
+                            {
+                                <option value="@it.Value">@it.Text</option>
+                            }
+                        }
+                    }
+                </select>
+                <span asp-validation-for="ProductId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="TransactionType">Transaction Type</label>
+                <select id="TransactionType" name="TransactionType" class="form-control">
+                    <option value="">-- Select Type --</option>
+                    <option value="In">In</option>
+                    <option value="Out">Out</option>
+                </select>
+                <span asp-validation-for="TransactionType" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Quantity" class="control-label"></label>
+                <input asp-for="Quantity" type="number" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label"></label>
+                <textarea asp-for="Notes" class="form-control"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Record Transaction</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>

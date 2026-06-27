@@ -1,0 +1,18 @@
+@model invomanApp.Controllers.UserListViewModel
+
+@{
+    ViewData["Title"] = "حذف مستخدم";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="alert alert-warning mt-4">
+    <p>هل أنت متأكد أنك تريد حذف المستخدم <strong>@Model.UserName</strong>؟</p>
+    <p class="text-muted">سيؤدي هذا الإجراء إلى حذف الحساب نهائياً.</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">نعم، احذف</button>
+        <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+    </form>
+</div>

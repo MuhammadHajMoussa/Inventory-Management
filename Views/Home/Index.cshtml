@@ -1,0 +1,52 @@
+@using System.Security.Claims;
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "الصفحة الرئيسية";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">📦 نظام إدارة المخزون</h1>
+    <p class="lead">أداة فعالة لإدارة المنتجات والموردين وعمليات المخزون</p>
+    
+    @if (User.Identity?.IsAuthenticated == false)
+    {
+        <div class="mt-5">
+            <p>للوصول إلى النظام، يرجى تسجيل الدخول أولاً</p>
+            <div class="mt-4">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg mx-2">تسجيل الدخول</a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-lg mx-2">إنشاء حساب جديد</a>
+            </div>
+        </div>
+    }
+</div>
+
+@if (User.Identity?.IsAuthenticated == false)
+{
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">🛒 المنتجات</h5>
+                    <p class="card-text">إدارة فعالة لكتالوج منتجاتك</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">🤝 الموردون</h5>
+                    <p class="card-text">إدارة بيانات الموردين والعلاقات</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">📊 تتبع المخزون</h5>
+                    <p class="card-text">تسجيل ومراقبة حركة المخزون</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,60 @@
+@model invomanApp.Controllers.LoginViewModel
+
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="card-title">تسجيل الدخول</h2>
+                        <p class="text-muted">نظام إدارة المخزون</p>
+                    </div>
+
+                    <form method="post">
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label">اسم المستخدم</label>
+                            <input asp-for="UserName" class="form-control" placeholder="أدخل اسم المستخدم" required />
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label">كلمة المرور</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="أدخل كلمة المرور" required />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input asp-for="RememberMe" type="checkbox" class="form-check-input">
+                            <label asp-for="RememberMe" class="form-check-label">تذكرني</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">تسجيل الدخول</button>
+
+                        <hr>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Demo Info -->
+            <div class="alert alert-info mt-4">
+                <strong>بيانات التجربة:</strong>
+                <ul class="mb-0 mt-2">
+                    <li><strong>اسم المستخدم:</strong> admin</li>
+                    <li><strong>كلمة المرور:</strong> Admin@123456</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

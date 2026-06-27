@@ -1,0 +1,128 @@
+@using invomanApp.Controllers;
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "لوحة التحكم";
+}
+
+<div class="py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h4>مرحباً، @Model?.CurrentUser?.FullName 👋</h4>
+                    <p class="mb-0 text-muted">
+                        الدور: <strong>@string.Join(", ", Model?.UserRoles ?? new List<string>())</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">📦 المنتجات</h5>
+                    <h2>@Model?.TotalProducts</h2>
+                    <p class="mb-0">عدد المنتجات في النظام</p>
+                </div>
+                <div class="card-footer bg-transparent border-top">
+                    <a asp-controller="Products" asp-action="Index" class="text-white text-decoration-none">عرض جميع المنتجات →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">🤝 الموردون</h5>
+                    <h2>@Model?.TotalSuppliers</h2>
+                    <p class="mb-0">عدد الموردين</p>
+                </div>
+                <div class="card-footer bg-transparent border-top">
+                    <a asp-controller="Suppliers" asp-action="Index" class="text-white text-decoration-none">عرض جميع الموردين →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">📊 العمليات</h5>
+                    <h2>@Model?.TotalTransactions</h2>
+                    <p class="mb-0">عدد عمليات المخزون</p>
+                </div>
+                <div class="card-footer bg-transparent border-top">
+                    <a asp-controller="Stock" asp-action="Index" class="text-white text-decoration-none">عرض جميع العمليات →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">⚙️ لوحة الإدارة</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>كمسؤول، لديك صلاحيات إضافية:</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul>
+                                    <li>إدارة المستخدمين والأدوار</li>
+                                    <li>عرض السجلات (Logs)</li>
+                                    <li>إعدادات النظام</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="#" class="btn btn-warning btn-sm">إدارة المستخدمين</a>
+                                <a href="#" class="btn btn-warning btn-sm">عرض السجلات</a>
+                                <a href="#" class="btn btn-warning btn-sm">الإعدادات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (User.IsInRole("Manager"))
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">📈 تقارير المدير</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>كمدير، يمكنك الوصول إلى:</p>
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-info btn-sm">إدارة المنتجات والموردين</a>
+                        <a asp-controller="Stock" asp-action="Index" class="btn btn-info btn-sm">تتبع المخزون</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (User.IsInRole("Staff"))
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card border-secondary">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">👷 مهام الموظف</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>يمكنك تسجيل عمليات الإدخال والإخراج:</p>
+                        <a asp-controller="Stock" asp-action="Create" class="btn btn-secondary btn-sm">تسجيل عملية جديدة</a>
+                        <a asp-controller="Stock" asp-action="Index" class="btn btn-secondary btn-sm">عرض العمليات</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

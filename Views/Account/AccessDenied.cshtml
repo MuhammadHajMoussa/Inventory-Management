@@ -1,0 +1,19 @@
+ @{
+    ViewData["Title"] = "تم رفض الوصول";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="alert alert-danger" role="alert">
+                <div class="text-center">
+                    <h2>🚫 تم رفض الوصول</h2>
+                    <p class="mt-3">آسف، ليس لديك الصلاحية الكافية للوصول إلى هذه الصفحة.</p>
+                    <p class="text-muted">تأكد من دورك والصلاحيات المرتبطة به.</p>
+
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-4">العودة إلى الصفحة الرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

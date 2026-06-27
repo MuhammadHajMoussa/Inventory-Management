@@ -1,0 +1,96 @@
+@using Microsoft.AspNetCore.Identity;
+@model invomanApp.Controllers.RegisterViewModel
+
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="card-title">إنشاء حساب جديد</h2>
+                        <p class="text-muted">قم بملء النموذج أدناه</p>
+                    </div>
+
+                    <form method="post">
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="UserName" class="form-label">اسم المستخدم</label>
+                                <input asp-for="UserName" class="form-control" placeholder="اسم مستخدم فريد" required />
+                                <span asp-validation-for="UserName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label">البريد الإلكتروني</label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="example@mail.com" required />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Password" class="form-label">كلمة المرور</label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="8 أحرف على الأقل" required />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ConfirmPassword" class="form-label">تأكيد كلمة المرور</label>
+                                <input asp-for="ConfirmPassword" type="password" class="form-control" required />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FullName" class="form-label">الاسم الكامل</label>
+                                <input asp-for="FullName" class="form-control" placeholder="أدخل الاسم الكامل" required />
+                                <span asp-validation-for="FullName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Department" class="form-label">القسم</label>
+                                <input asp-for="Department" class="form-control" placeholder="مثال: الإدارة، المبيعات" />
+                                <span asp-validation-for="Department" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SelectedRole" class="form-label">الدور</label>
+                            <select asp-for="SelectedRole" class="form-select">
+                                <option value="">-- اختر دور --</option>
+                                @foreach (var role in (IEnumerable<IdentityRole>)ViewBag.Roles)
+                                {
+                                    <option value="@role.Name">@role.Name</option>
+                                }
+                            </select>
+                            <small class="text-muted d-block mt-2">
+                                <strong>الأدوار:</strong>
+                                Admin (إدارة كاملة) | Manager (إدارة المنتجات) | Staff (تسجيل العمليات) | Viewer (عرض فقط)
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">إنشاء الحساب</button>
+
+                        <hr>
+
+                        <p class="text-center">
+                            هل لديك حساب بالفعل؟ <a asp-action="Login">سجل الدخول</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

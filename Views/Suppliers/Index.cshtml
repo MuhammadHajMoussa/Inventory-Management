@@ -1,0 +1,46 @@
+@model IEnumerable<invomanApp.Models.Supplier>
+
+@{
+    ViewData["Title"] = "Suppliers List";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="container mt-4">
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+    {
+        <a asp-action="Create" class="btn btn-primary mb-3">Add New Supplier</a>
+    }
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Address)</td>
+                    <td>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.SupplierId" class="btn btn-sm btn-warning">Edit</a>
+                        }
+                        <a asp-action="Details" asp-route-id="@item.SupplierId" class="btn btn-sm btn-info">Details</a>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.SupplierId" class="btn btn-sm btn-danger">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

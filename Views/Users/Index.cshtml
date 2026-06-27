@@ -1,0 +1,44 @@
+@model IEnumerable<invomanApp.Controllers.UserListViewModel>
+
+@{
+    ViewData["Title"] = "إدارة المستخدمين";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+    <div class="mb-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary">إنشاء مستخدم جديد</a>
+    }
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>اسم المستخدم</th>
+            <th>الاسم الكامل</th>
+            <th>البريد</th>
+            <th>الأدوار</th>
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.UserName</td>
+                <td>@u.FullName</td>
+                <td>@u.Email</td>
+                <td>@string.Join(", ", u.Roles)</td>
+                <td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-warning">تعديل</a>
+                        <a asp-action="Delete" asp-route-id="@u.Id" class="btn btn-sm btn-danger">حذف</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

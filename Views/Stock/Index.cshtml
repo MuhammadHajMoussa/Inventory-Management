@@ -1,0 +1,47 @@
+@model IEnumerable<invomanApp.Models.StockTransaction>
+
+@{
+    ViewData["Title"] = "Stock Transactions";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="container mt-4">
+    <a asp-action="Create" class="btn btn-primary mb-3">Record Stock Transaction</a>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Staff"))
+    {
+        <a asp-action="Create" class="btn btn-primary mb-3">Add Transaction</a>
+    }
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Date</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Product.Name)</td>
+                    <td>
+                        <span class="badge @(item.TransactionType.ToLower() == "in" ? "bg-success" : "bg-danger")">
+                            @Html.DisplayFor(modelItem => item.TransactionType)
+                        </span>
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                    <td>@Html.DisplayFor(modelItem => item.TransactionDate)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Notes)</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.TransactionId" class="btn btn-sm btn-info">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
